@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Oil price forecast | Tetra Energies portal</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="uPlot.min.css">
+<style>
+:root{--navy:#0E1B2C;--text:#1E2734;--slate:#4C535C;--mist:#EEF1F5;--line:#DCE1E7;--blue:#1F5BB5}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Arial,sans-serif;color:var(--text);background:var(--mist);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+.wrap{max-width:1240px;margin:0 auto;padding-left:28px;padding-right:28px}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
+.logo{display:block;line-height:0}.logo svg{width:200px;height:auto}
+.bar a.back{font-size:14px;font-weight:500;color:var(--slate);text-decoration:none}
+main{padding-top:32px;padding-bottom:56px}
+h1{margin:0 0 4px;font-size:28px;font-weight:600;color:var(--navy);letter-spacing:-.01em}
+.lead{margin:0 0 20px;color:var(--slate);font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.stat b{display:block;font-size:22px;font-weight:600;color:var(--navy);font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--slate)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:10px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{border:0;border-right:1px solid var(--line);background:#fff;color:var(--slate);font:500 13px Inter,Arial,sans-serif;padding:7px 11px;cursor:pointer;min-height:34px}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+.lab{font-size:12px;color:var(--slate);margin-right:6px}
+.chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:99px;background:#fff;color:var(--text);font:500 13px Inter,Arial,sans-serif;padding:6px 12px;cursor:pointer;min-height:34px}
+.chip i{width:18px;height:0;border-top:2.5px solid var(--c)}
+.chip.dash i{border-top-style:dashed}
+.chip[aria-pressed=false]{color:#8a919a;background:var(--mist)}
+.chip[aria-pressed=false] i{opacity:.3}
+.dl{margin-left:auto;font:500 13px Inter,Arial,sans-serif;color:var(--blue);background:none;border:0;cursor:pointer;padding:6px 0}
+#read{font-size:13px;color:var(--slate);min-height:22px;font-variant-numeric:tabular-nums}
+#read strong{color:var(--navy);font-weight:600}#read em{font-style:normal;margin-right:12px;white-space:nowrap}
+#read em i{display:inline-block;width:12px;border-top:2.5px solid;vertical-align:middle;margin-right:5px}
+#chart{width:100%}
+.hint{font-size:12px;color:var(--slate);margin:6px 0 0}
+h2{margin:28px 0 8px;font-size:17px;font-weight:600;color:var(--navy)}
+.notes{font-size:14px;color:var(--slate)}.notes li{margin-bottom:5px}.notes ul{padding-left:20px;margin:6px 0}
+@media(max-width:760px){.wrap{padding-left:14px;padding-right:14px}.stats{grid-template-columns:repeat(2,1fr)}.stat b{font-size:18px}.logo svg{width:150px}h1{font-size:23px}.panel{padding:12px}.dl{margin-left:0}}
+.tabs{display:flex;gap:4px;margin:0 0 18px;border-bottom:1px solid var(--line)}.tabs a{padding:8px 14px;font-size:14px;font-weight:500;color:var(--slate);text-decoration:none;border-bottom:2px solid transparent;margin-bottom:-1px}.tabs a[aria-current=page]{color:var(--navy);border-bottom-color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 16px;margin-bottom:12px}
+.f label{display:block;font-size:12px;color:var(--slate);margin-bottom:4px}
+.f input,.f textarea{width:100%;font:500 14px Inter,Arial,sans-serif;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:7px 9px;background:#fff;font-variant-numeric:tabular-nums}
+.f small{display:block;font-size:11.5px;color:var(--slate);margin-top:3px}
+.f.wide{grid-column:span 2}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 0}
+.btn{font:500 13px Inter,Arial,sans-serif;border:1px solid var(--navy);background:var(--navy);color:#fff;border-radius:6px;padding:8px 14px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.ghost{background:#fff;color:var(--navy)}
+table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
+th{background:var(--navy);color:#fff;font-weight:600;text-align:right;padding:7px 10px}
+th:first-child,td:first-child{text-align:left}
+td{text-align:right;padding:6px 10px;border-bottom:1px solid #C9CFD6}
+td.p50{font-weight:600;color:var(--navy)}
+.tablewrap{overflow-x:auto}
+.warn{display:none;font-size:13px;color:#7a4b00;background:#FFF6DB;border:1px solid #F7D778;border-radius:6px;padding:8px 12px;margin:0 0 10px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar"><a class="logo" href="/" aria-label="Tetra Energies portal home">
+<svg viewBox="0 -150 1603 400" width="248" height="62" role="img" aria-label="Tetra Energies">
+<defs>
+<linearGradient id="hR" gradientUnits="userSpaceOnUse" x1="20" y1="0" x2="280" y2="0"><stop offset="0" stop-color="#FF6A74"/><stop offset="1" stop-color="#B3102A"/></linearGradient>
+<linearGradient id="hY" gradientUnits="userSpaceOnUse" x1="20" y1="0" x2="280" y2="0"><stop offset="0" stop-color="#FFD54A"/><stop offset="1" stop-color="#D98A00"/></linearGradient>
+<linearGradient id="hB" gradientUnits="userSpaceOnUse" x1="193.21" y1="0" x2="279.81" y2="0"><stop offset="0" stop-color="#1F5DBA"/><stop offset="1" stop-color="#041A45"/></linearGradient>
+</defs>
+<g fill="#0E1B2C"><rect x="0" y="0" width="72" height="9"/><rect x="31.5" y="0" width="9" height="100"/><rect x="172" y="0" width="72" height="9"/><rect x="203.5" y="0" width="9" height="100"/><polygon points="293.75,50 304.35,50 331,100 320.4,100"/><polygon points="341,100 380,-4 419,100 409.39,100 380,21.63 350.61,100"/><rect x="366.36" y="45.5" width="27.28" height="9"/><rect x="595" y="0" width="9" height="100"/><rect x="658" y="0" width="9" height="100"/><polygon points="595,0 605.64,0 667,100 656.36,100"/><polygon points="827.75,50 838.35,50 865,100 854.4,100"/><rect x="1016" y="0" width="9" height="100"/></g>
+<g fill="none" stroke="#0E1B2C" stroke-width="9" stroke-miterlimit="10"><path d="M155,4.5 H99.5 V95.5 H155 M99.5,50 H151"/><path d="M271.5,100 V4.5 H299.75 A22.75,22.75 0 0 1 299.75,50 H271.5"/><path d="M561,4.5 H505.5 V95.5 H561 M505.5,50 H557"/><path d="M767,4.5 H711.5 V95.5 H767 M711.5,50 H763"/><path d="M805.5,100 V4.5 H833.75 A22.75,22.75 0 0 1 833.75,50 H805.5"/><path d="M967.68,19.22 A46,46 0 1 0 979.5,50 H939.5"/><path d="M1125,4.5 H1069.5 V95.5 H1125 M1069.5,50 H1121"/><path d="M1201.5,17.5 C1198,8 1190,3.5 1179,3.5 C1166,3.5 1157,10.5 1157,25.5 C1157,39 1167.5,45.4 1179,50 C1191.5,55 1202,61 1202,74 C1202,88.5 1192,96.5 1179,96.5 C1166.5,96.5 1157.5,91.5 1154,82"/></g>
+<g transform="translate(1230.33,-176.67) scale(1.3333)">
+<polygon points="20,170 279.81,20 193.21,170" fill="url(#hR)"/>
+<polygon points="20,170 279.81,320 193.21,170" fill="url(#hY)"/>
+<polygon points="279.81,20 279.81,320 193.21,170" fill="url(#hB)"/>
+<g stroke="#FFFFFF" stroke-width="5"><line x1="193.21" y1="170" x2="20" y2="170"/><line x1="193.21" y1="170" x2="279.81" y2="20"/><line x1="193.21" y1="170" x2="279.81" y2="320"/></g>
+</g>
+</svg>
+</a><a class="back" href="/">← Back to the portal</a></div></header>
+<main class="wrap">
+<nav class="tabs" aria-label="Oil price tool"><a href="./">History</a><a href="forecast.html" aria-current="page">Forecast</a><a href="report.html">Monthly report</a></nav>
+<h1>Oil price forecast</h1>
+<p class="lead" id="lead">Loading…</p>
+<div class="stats" id="stats"></div>
+<div class="panel">
+<div class="row">
+<div><span class="lab">Benchmark</span><span class="seg" id="bm"></span></div>
+<div><span class="lab">Baseline</span><span class="seg" id="baseline"></span></div>
+<div><span class="lab">Show</span><span class="seg" id="units"></span></div>
+</div>
+<div class="warn" id="warn">With no reversion the range widens without limit. Use this for the next two or three years only, not for a 20-year deck.</div>
+<div class="grid">
+<div class="f" id="f-level"><label for="level">Long-run level (real US$/bbl)</label><input id="level" type="number" step="0.5" min="5"><small id="levelhint"></small></div>
+<div class="f" id="f-window"><label>Set level from history</label><span class="seg" id="window"></span></div>
+<div class="f" id="f-hl"><label for="halfLife">Reversion half-life (years)</label><input id="halfLife" type="number" step="0.1" min="0.2"><small id="hlhint"></small></div>
+<div class="f"><label for="inflation">Inflation for nominal (% a year)</label><input id="inflation" type="number" step="0.1" min="-5" max="20"></div>
+<div class="f"><label for="volRecent">Volatility now (% a year)</label><input id="volRecent" type="number" step="1" min="1"><small>Last 63 trading days</small></div>
+<div class="f"><label for="volLong">Long-run volatility (% a year)</label><input id="volLong" type="number" step="1" min="1"><small>Monthly real prices since 1986</small></div>
+<div class="f"><label for="volFade">Volatility fade half-life (years)</label><input id="volFade" type="number" step="0.1" min="0.1"></div>
+<div class="f"><label for="seed">Trials and seed</label><input id="seed" type="number" step="1" min="1"><small id="pathshint"></small></div>
+<div class="f wide" id="f-deck" style="display:none"><label for="deck">Price deck, real US$/bbl (year:price, …)</label><textarea id="deck" rows="2" placeholder="2027:85, 2030:75, 2035:70"></textarea><small>Values between years are interpolated; the last value holds after that.</small></div>
+</div>
+<div class="btns"><button class="btn" id="runbtn">Run forecast</button><button class="btn ghost" id="reset">Reset to data estimates</button><button class="btn ghost" id="csv">Download annual deck (CSV)</button><a class="btn ghost" id="report" href="report.html">Monthly report with these settings</a></div>
+</div>
+<div class="panel" style="margin-top:14px">
+<div id="read"></div>
+<div id="chart"></div>
+<p class="hint">Shaded band: P90 (low) to P10 (high). Solid line: P50 (median). Dashed: mean. Drag to zoom; double-click to reset.</p>
+</div>
+<h2>Annual price deck (calendar-year averages)</h2>
+<div class="panel tablewrap"><table id="tbl"></table></div>
+<h2>Method</h2>
+<div class="notes"><ul id="notes"></ul></div>
+</main>
+<script src="uPlot.iife.min.js"></script>
+<script src="forecast.js"></script>
+<script>
+(async function(){
+const F=TetraForecast;
+const D=await (await fetch('data.json',{cache:'no-cache'})).json();
+const C={navy:'#0E1B2C',blue:'#1F5BB5',red:'#D7263A',band:'rgba(31,91,181,0.14)'};
+const $=id=>document.getElementById(id);
+let S=F.fromQuery(location.search.slice(1),F.defaults(D,'brent')),R=null,units='real',u=null;
+const f0=v=>'$'+v.toFixed(0),f2=v=>v==null?'–':'$'+v.toFixed(2);
+function seg(id,opts,get,set){const el=$(id);el.innerHTML='';opts.forEach(([l,v])=>{const b=document.createElement('button');b.type='button';b.textContent=l;b.setAttribute('aria-pressed',get()===v);b.onclick=()=>{set(v);render()};el.append(b)})}
+function fill(){$('level').value=S.level;$('halfLife').value=S.halfLife;$('inflation').value=+(S.inflation*100).toFixed(2);$('volRecent').value=Math.round(S.volRecent*100);$('volLong').value=Math.round(S.volLong*100);$('volFade').value=S.volFade;$('seed').value=S.seed;
+ $('deck').value=S.deck?Object.entries(S.deck).map(([y,v])=>y+':'+v).join(', '):'';}
+function readInputs(){const n=id=>+$(id).value;S.level=n('level')>0?n('level'):S.level;S.halfLife=n('halfLife')>0?n('halfLife'):S.halfLife;S.inflation=n('inflation')/100;S.volRecent=n('volRecent')>0?n('volRecent')/100:S.volRecent;S.volLong=n('volLong')>0?n('volLong')/100:S.volLong;S.volFade=n('volFade')>0?n('volFade'):S.volFade;S.seed=n('seed')>0?Math.round(n('seed')):S.seed;
+ const d={};$('deck').value.split(/[,;\n]+/).forEach(p=>{const m=p.trim().match(/^(\d{4})\s*[:=]\s*([\d.]+)$/);if(m&&+m[2]>0)d[+m[1]]=+m[2]});S.deck=Object.keys(d).length?d:null;if(S.baseline==='deck'&&!S.deck)S.baseline='revert';}
+function est(){return F.estimate(D[S.bench],D.longrun,S.lrYears)}
+function render(){
+ seg('bm',[['Brent','brent'],['WTI','wti']],()=>S.bench,v=>{const lr=S.lrYears;S=Object.assign(F.defaults(D,v),{lrYears:lr,inflation:S.inflation,seed:S.seed,deck:S.deck,baseline:S.baseline});S.level=+est().level.toFixed(2);fill();go()});
+ seg('baseline',[['Revert to long-run level','revert'],['Price deck','deck'],['No reversion','flat']],()=>S.baseline,v=>{S.baseline=v;if(v==='deck'&&!S.deck){S.deck={};const y=new Date().getUTCFullYear()+1;[[0,1],[3,1],[8,1]].forEach(([k])=>S.deck[y+k]=Math.round(S.level));fill()}go()});
+ seg('units',[['Real ('+D.cpiMonth+' $)','real'],['Nominal','nominal']],()=>units,v=>{units=v;draw()});
+ seg('window',[['5y',5],['10y',10],['20y',20],['30y',30]],()=>S.lrYears,v=>{S.lrYears=v;S.level=+est().level.toFixed(2);fill();go()});
+ $('f-level').style.display=$('f-window').style.display=S.baseline==='revert'?'':'none';
+ $('f-hl').style.display=S.baseline==='flat'?'none':'';$('f-deck').style.display=S.baseline==='deck'?'':'none';
+ $('warn').style.display=S.baseline==='flat'?'block':'none';
+}
+function go(){readInputs();render();R=F.run(D,S);history.replaceState(null,'','?'+F.toQuery(S));$('report').href='report.html?'+F.toQuery(S);draw();table();stats();notes()}
+function draw(){
+ const b=D[S.bench],mon=F.monthly(b.t,units==='real'?b.r:b.p);
+ const last=b.t[b.t.length-1],hist=mon.filter(m=>m.t>=last-5*F.YEAR);
+ const g=R.grid,k=g.map(x=>units==='real'?1:Math.pow(1+S.inflation,x.yrs));
+ const sc=a=>a.map((v,i)=>+(v*k[i]).toFixed(2));
+ const nh=hist.length,nf=g.length,pad=n=>new Array(n).fill(null);
+ const t=hist.map(m=>m.t).concat(g.map(x=>x.t));
+ const L=[{l:'History (monthly average)',c:C.navy,w:1.5,a:hist.map(m=>+m.v.toFixed(2)).concat(pad(nf))},
+  {l:'P10 (high)',c:'rgba(31,91,181,0.55)',w:1,a:pad(nh).concat(sc(R.monthly.p10))},
+  {l:'P90 (low)',c:'rgba(31,91,181,0.55)',w:1,a:pad(nh).concat(sc(R.monthly.p90))},
+  {l:'P50',c:C.blue,w:2,a:pad(nh).concat(sc(R.monthly.p50))},
+  {l:'Mean',c:C.red,w:1.25,dash:[5,4],a:pad(nh).concat(sc(R.monthly.mean))}];
+ L[3].a[nh-1]=L[0].a[nh-1];
+ const el=$('chart'),w=el.clientWidth,h=Math.max(320,Math.min(520,innerHeight*.55));
+ const opts={width:w,height:h,legend:{show:false},scales:{x:{time:true},y:{range:(u,a,b)=>[0,b*1.05]}},cursor:{drag:{x:true,y:false}},
+  bands:[{series:[2,3],fill:C.band}],
+  axes:[{stroke:'#4C535C',grid:{show:false},ticks:{stroke:'#DCE1E7'},font:'12px Inter,Arial',space:70},
+   {stroke:'#4C535C',grid:{stroke:'#EEF1F5'},ticks:{show:false},font:'12px Inter,Arial',size:52,label:'US$ per barrel ('+(units==='real'?D.cpiMonth+' money':'nominal')+')',labelFont:'12px Inter,Arial',labelSize:18}],
+  series:[{},...L.map(s=>({label:s.l,stroke:s.c,width:s.w,dash:s.dash,points:{show:false}}))],
+  hooks:{setCursor:[u=>read(u.cursor.idx,L,t)]}};
+ if(u)u.destroy();u=new uPlot(opts,[t,...L.map(s=>s.a)],el);read(null,L,t);
+}
+function read(i,L,t){if(i==null)i=t.length-1;const d=new Date(t[i]*1e3).toLocaleDateString('en-GB',{timeZone:'UTC',month:'short',year:'numeric'});
+ $('read').innerHTML='<strong>'+d+'</strong> &nbsp;'+L.filter(s=>s.a[i]!=null).map(s=>'<em><i style="border-color:'+s.c+'"></i>'+s.l+' '+f2(s.a[i])+'</em>').join('')}
+function table(){const k=units;let h='<thead><tr><th>Year</th><th>P90 (low)</th><th>P50</th><th>P10 (high)</th><th>Mean</th><th>Nominal P50</th></tr></thead><tbody>';
+ R.years.forEach(y=>{h+='<tr><td>'+y.year+'</td><td>'+f0(y.real.p90)+'</td><td class="p50">'+f0(y.real.p50)+'</td><td>'+f0(y.real.p10)+'</td><td>'+f0(y.real.mean)+'</td><td>'+f0(y.nominal.p50)+'</td></tr>'});
+ $('tbl').innerHTML=h+'</tbody>';
+ $('tbl').querySelector('tr').insertAdjacentHTML('beforebegin','');}
+function stats(){const b=D[S.bench],n=b.t.length,e=est();
+ const s=[[f2(b.r[n-1]),'Starting price, '+new Date(b.t[n-1]*1e3).toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'})],
+ [S.baseline==='revert'?f2(S.level):S.baseline==='deck'?'Price deck':'None','Baseline (real '+D.cpiMonth+' $)'],
+ [S.baseline==='flat'?'–':S.halfLife+' yrs','Reversion half-life (fitted '+e.halfLife.toFixed(1)+')'],
+ [Math.round(S.volRecent*100)+'% → '+Math.round(S.volLong*100)+'%','Volatility now → long run']];
+ $('stats').innerHTML=s.map(x=>'<div class="stat"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('');
+ $('levelhint').textContent='Median of monthly real prices over the last '+S.lrYears+' years: '+f2(e.level);
+ $('hlhint').textContent='Fitted from monthly real prices since 1986: '+e.halfLife.toFixed(1)+' years';
+ $('pathshint').textContent=S.paths.toLocaleString('en-GB')+' trials; the same seed gives the same result';
+ $('lead').textContent=(S.bench==='wti'?'WTI':'Brent')+' price range for the next '+S.years+' years, for economic modelling. Prices to '+new Date(b.t[n-1]*1e3).toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'long',year:'numeric'})+'.';}
+function notes(){const n=[
+ 'This is a range for valuation, not a prediction. Statistical models of past prices have very little skill at forecasting oil; the baseline is a judgement, and the range shows how far prices have typically moved around it.',
+ 'Each trial follows the log of the real price, which is pulled back towards the baseline: half of any gap closes in the reversion half-life. Random monthly shocks use volatility that starts at today’s level and fades to the long-run level.',
+ 'P50 follows the baseline once the starting gap has closed. The mean sits above P50 because price outcomes are skewed upwards. Percentiles follow the PRMS convention: P90 is the low case (90% of trials are higher) and P10 the high case.',
+ 'Annual values are calendar-year averages of each trial, ranked across trials; they are not averages of the monthly percentiles. Only full calendar years are shown.',
+ 'Nominal prices add a constant inflation rate to the real price, starting from the latest prices. Real prices are in '+D.cpiMonth+' US dollars (US CPI).',
+ 'Fixed settings for the economic model: '+S.paths.toLocaleString('en-GB')+' trials, monthly steps, seed '+S.seed+'. The page address stores every setting, so a copied link or report reproduces the same deck.'];
+ $('notes').innerHTML=n.map(x=>'<li>'+x+'</li>').join('')}
+$('runbtn').onclick=go;
+$('reset').onclick=()=>{const lr=S.lrYears;S=Object.assign(F.defaults(D,S.bench),{baseline:S.baseline,deck:S.deck,lrYears:lr});S.level=+est().level.toFixed(2);fill();go()};
+document.querySelectorAll('.f input,.f textarea').forEach(el=>el.addEventListener('change',go));
+$('csv').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([F.toCSV(R,S,D)],{type:'text/csv'}));a.download=(S.bench)+'_price_deck_'+new Date().toISOString().slice(0,10)+'.csv';a.click()};
+let tm;addEventListener('resize',()=>{clearTimeout(tm);tm=setTimeout(draw,150)});
+if(!location.search){S.level=+est().level.toFixed(2)}
+fill();go();
+})().catch(e=>{document.getElementById('lead').textContent='The forecast could not be loaded. Please refresh the page.';console.error(e)});
+</script>
+</body>
+</html>

@@ -23,7 +23,7 @@ Fallback: zip the folder and upload it in the Cloudflare dashboard (Workers & Pa
 
 ## Oil price history tool
 
-`portal/tools/oil-prices/` is a static chart page reading `data.json`. The master data is in `data/oil-prices/`;
+`portal/tools/oil-prices/` has three static pages reading `data.json`: History (`index.html`), Forecast (`forecast.html`, model in `forecast.js`) and Monthly report (`report.html`, A4, saved as PDF from the browser). Market events for the report are in `events.json` and are updated by hand each month. The master data is in `data/oil-prices/`;
 `tools/oil-prices/update_data.py` adds new prices and rebuilds `data.json`, and only ever adds or corrects rows, never
 removes them. The workflow `update-oil-prices.yml` runs this on weekdays and publishes the portal if anything changed.
 

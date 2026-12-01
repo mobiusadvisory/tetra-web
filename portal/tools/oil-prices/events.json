@@ -1,0 +1,97 @@
+{
+  "note": "Key oil market events, kept up to date monthly. Prices quoted are ICE Brent futures as reported at the time, so they can differ from the Dated Brent spot prices in the charts. Newest first.",
+  "updated": "2026-12-01",
+  "events": [
+    {
+      "date": "2026-11-29",
+      "title": "OPEC+ defers its 2027 quotas",
+      "text": "The full OPEC+ ministerial meeting endorsed the independent capacity assessment as the reference for 2027 baselines, but did not set 2027 quotas. First-quarter 2027 targets roll over unchanged, and the decision moves to a ministerial meeting on 6 June 2027, or earlier if the market allows.",
+      "source": "Rigzone",
+      "url": "https://www.rigzone.com/news/opec_buys_time_but_market_wont_wait-30-nov-2026-185196-article/"
+    },
+    {
+      "date": "2026-11-16",
+      "title": "Brent falls as Gulf exports recover",
+      "text": "Brent fell about 3.5% to around $92 as exports through the Strait of Hormuz recovered and expectations of a supply surplus grew. Goldman Sachs forecast Brent averaging $88 in 2027.",
+      "source": "The Nation (Reuters)",
+      "url": "https://www.nationthailand.com/news/world/40073582"
+    },
+    {
+      "date": "2026-11-12",
+      "title": "Peace optimism fades briefly",
+      "text": "Brent rebounded to about $96 after President Trump said the US did not need a deal with Iran, reversing part of the earlier sell-off. A build in US crude stocks capped the gain.",
+      "source": "Engine",
+      "url": "https://engine.online/news/brent-gains-as-us-iran-deal-hopes-fade-840e"
+    },
+    {
+      "date": "2026-11-09",
+      "title": "Sharpest weekly fall since 2020",
+      "text": "Hopes of a negotiated end to the US-Iran war, strong Hormuz flows and higher OPEC output in October drove Brent down 16% in a week, its steepest weekly drop since the start of the Covid pandemic, to its lowest since late August. Dated Brent moved to a discount to futures, a sign of a weaker physical market.",
+      "source": "The Nation (Reuters)",
+      "url": "https://www.nationthailand.com/news/world/40073309"
+    },
+    {
+      "date": "2026-11-01",
+      "title": "OPEC+ holds December targets",
+      "text": "The seven core OPEC+ members kept December output at September's required levels, as they had for October and November, while Gulf output stayed well below quota because of the conflict.",
+      "source": "OPEC",
+      "url": "https://www.opec.org/pr-detail/2033620-1-november-2026.html"
+    },
+    {
+      "date": "2026-10-30",
+      "title": "Brent ends October at a six-month high",
+      "text": "Renewed attacks on Saudi facilities, low Hormuz flows (about 11.6 million b/d against a 17 million b/d baseline in mid-October), Ukrainian strikes on Russian refineries and falling US stocks lifted Brent to a six-month high in late October.",
+      "source": "Trading Economics",
+      "url": "https://tradingeconomics.com/commodity/brent-crude-oil/news/592857"
+    },
+    {
+      "date": "2026-10-02",
+      "title": "G7 releases emergency stocks",
+      "text": "G7 countries agreed to release up to 100 million barrels of diesel and crude stocks over four months, after diesel prices reached record highs. Brent held just above $100.",
+      "source": "Trading Economics",
+      "url": "https://tradingeconomics.com/commodity/brent-crude-oil/news/589273"
+    },
+    {
+      "date": "2026-09-14",
+      "title": "Saudi East-West pipeline hit",
+      "text": "A drone attack temporarily shut Saudi Arabia's East-West pipeline, the main route around Hormuz, and a ship was attacked in the strait. Brent rose above $107, and diesel futures in Europe and the US set records the next day. Brent gained about 14% over September.",
+      "source": "Al Jazeera",
+      "url": "https://aljazeera.com/news/2026/9/14/us-says-its-clearing-hormuz-traffic-why-are-oil-futures-beyond-100"
+    },
+    {
+      "date": "2026-09-11",
+      "title": "IEA expects demand to shrink in 2026",
+      "text": "The IEA cut its outlook to a 2.5 million b/d fall in world oil demand in 2026, the largest annual decline since the pandemic, as high prices and tight supply hit consumption.",
+      "source": "Trading Economics",
+      "url": "https://tradingeconomics.com/commodity/brent-crude-oil/news/583298"
+    },
+    {
+      "date": "2026-08-17",
+      "title": "Talks stall and Hormuz traffic slows",
+      "text": "Attacks on ADNOC tankers in Hormuz and on a Saudi Aramco refinery, plus stalled US-Iran talks, took Brent back above $90. Houthi strikes on Saudi tankers and the Jazan refinery added to Red Sea risk.",
+      "source": "The Nation (Reuters)",
+      "url": "https://www.nationthailand.com/news/general/40069927"
+    },
+    {
+      "date": "2026-07-10",
+      "title": "Ceasefire breaks down",
+      "text": "Renewed US-Iran strikes in early July brought Hormuz traffic close to a standstill and restored the risk premium. Brent rose about 20% over July, the month after the June ceasefire.",
+      "source": "OilPrice.com",
+      "url": "https://oilprice.com/Energy/Energy-General/Oils-Calm-Is-Over-as-Middle-East-Risks-Return.html"
+    },
+    {
+      "date": "2026-07-05",
+      "title": "OPEC+ raises August targets",
+      "text": "The seven core OPEC+ members agreed a further 188,000 b/d increase in targets for August, though much of the group's added quota stayed on paper because of Gulf disruption.",
+      "source": "Al-Monitor",
+      "url": "https://www.al-monitor.com/index%2Ephp/originals/2026/07/oil-prices-ease-opec-increases-production-hormuz-traffic-rebounds"
+    },
+    {
+      "date": "2026-06-17",
+      "title": "US-Iran ceasefire and Hormuz reopening",
+      "text": "The US and Iran signed a memorandum to end hostilities and reopen the Strait of Hormuz, with 60 days to negotiate a longer-term deal. World supply rebounded by 4.1 million b/d in June, and Brent fell back to pre-war levels, around $73, by late June.",
+      "source": "IEA Oil Market Report, July 2026",
+      "url": "https://www.iea.org/reports/oil-market-report-July-2026"
+    }
+  ]
+}

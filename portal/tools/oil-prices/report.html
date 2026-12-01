@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Oil price monthly report</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="uPlot.min.css">
+<style>
+:root{--navy:#0E1B2C;--text:#1E2734;--slate:#4C535C;--mist:#EEF1F5;--line:#C9CFD6;--blue:#1F5BB5;--red:#D7263A}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font-family:Inter,Arial,sans-serif;color:var(--text);background:var(--mist);line-height:1.45;font-size:10.5pt}
+.toolbar{max-width:210mm;margin:0 auto;padding:16px 0 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:13px;color:var(--slate)}
+.toolbar a.tab{color:var(--slate);text-decoration:none;font-weight:500;margin-right:12px}
+.btn{font:500 13px Inter,Arial,sans-serif;border:1px solid var(--navy);background:var(--navy);color:#fff;border-radius:6px;padding:8px 14px;cursor:pointer}
+.sheet{width:210mm;margin:12px auto 40px;background:#fff;padding:18mm 17mm;box-shadow:0 1px 3px rgba(14,27,44,.12)}
+h1{font-size:22pt;font-weight:600;color:var(--navy);margin:0;letter-spacing:-.01em}
+.sub{color:var(--slate);font-size:10pt;margin:4px 0 0}
+.rule{border:0;border-top:2px solid var(--navy);margin:10px 0 14px}
+h2{font-size:13pt;font-weight:600;color:var(--navy);margin:18px 0 6px}
+h2 .n{color:var(--slate);font-weight:500;margin-right:6px}
+p{margin:0 0 8px}
+.small{font-size:8.5pt;color:var(--slate)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 6px}
+.tile{border:1px solid var(--line);border-radius:4px;padding:8px 10px}
+.tile b{display:block;font-size:15pt;font-weight:600;color:var(--navy);font-variant-numeric:tabular-nums}
+.tile span{font-size:8.5pt;color:var(--slate)}
+table{border-collapse:collapse;width:100%;font-size:9pt;font-variant-numeric:tabular-nums}
+th{background:var(--navy);color:#fff;font-weight:600;text-align:right;padding:4px 7px}
+td{text-align:right;padding:3px 7px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+td.p50{font-weight:600;color:var(--navy)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:8.5pt;color:var(--slate);margin:2px 0 4px}
+.legend i{display:inline-block;width:14px;border-top:2.5px solid;vertical-align:middle;margin-right:5px}
+.legend i.band{border:0;height:9px;background:rgba(31,91,181,.18)}
+.legend i.dash{border-top-style:dashed}
+.ev{display:grid;grid-template-columns:22mm 1fr;gap:2px 10px;padding:5px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.ev .d{font-weight:600;color:var(--navy);font-size:9pt}
+.ev b{color:var(--navy);font-weight:600}
+.ev .s{font-size:8pt;color:var(--slate)}
+.ev .s a{color:var(--slate)}
+.box{break-inside:avoid;border:1px solid var(--line);border-left:3px solid var(--navy);padding:7px 10px;margin:8px 0;font-size:9pt}
+.box ul{margin:2px 0;padding-left:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.brk{break-before:page}
+.foot{margin-top:14px;padding-top:6px;border-top:1px solid var(--line);font-size:8pt;color:var(--slate);display:flex;justify-content:space-between}
+.u-legend{display:none}
+@page{size:A4;margin:12mm 12mm 14mm}
+@media print{body{background:#fff}.toolbar{display:none}.sheet{width:auto;margin:0;padding:0;box-shadow:none}}
+@media(max-width:820px){.sheet{width:auto;margin:10px;padding:16px}.tiles{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.toolbar{padding:12px 10px 0}}
+</style>
+</head>
+<body>
+<div class="toolbar"><a class="tab" href="./">← History</a><a class="tab" id="fclink" href="forecast.html">Forecast settings</a><button class="btn" onclick="window.print()">Save as PDF / print</button><span>In the print dialog choose "Save as PDF", A4, with background graphics on.</span></div>
+<div class="sheet">
+<h1>Oil price monthly report</h1>
+<p class="sub" id="sub">Loading…</p>
+<hr class="rule">
+<div class="tiles" id="tiles"></div>
+
+<h2><span class="n">1</span>Prices over the last 12 months</h2>
+<div class="legend"><span><i style="border-color:#0E1B2C"></i>Brent (Dated, daily)</span><span><i style="border-color:#D7263A"></i>WTI (Cushing, daily)</span><span><i class="dash" style="border-color:#F07A10"></i>Brent 200-day average</span></div>
+<div id="c1"></div>
+<table id="t1" style="margin-top:8px"></table>
+
+<h2><span class="n">2</span>Key market events, last six months</h2>
+<div id="events"></div>
+<p class="small" id="evnote" style="margin-top:6px"></p>
+
+<h2 class="brk"><span class="n">3</span>Twenty-year price forecast for economic modelling</h2>
+<p id="fcintro"></p>
+<div class="legend"><span><i style="border-color:#0E1B2C"></i>History (annual average)</span><span><i class="band"></i>P90 (low) to P10 (high)</span><span><i style="border-color:#1F5BB5"></i>P50</span><span><i class="dash" style="border-color:#D7263A"></i>Mean</span></div>
+<div id="c2"></div>
+<div class="two" style="margin-top:8px">
+<table id="t2a"></table>
+<table id="t2b"></table>
+</div>
+<div class="box" id="assump"></div>
+
+<h2><span class="n">4</span>Method and sources</h2>
+<div class="small" id="method"></div>
+<div class="foot"><span>Tetra Energies · Private and confidential</span><span id="footdate"></span></div>
+</div>
+<script src="uPlot.iife.min.js"></script>
+<script src="forecast.js"></script>
+<script>
+(async function(){
+const F=TetraForecast,$=id=>document.getElementById(id);
+const [D,E]=await Promise.all([fetch('data.json',{cache:'no-cache'}).then(r=>r.json()),fetch('events.json',{cache:'no-cache'}).then(r=>r.json())]);
+const S=F.fromQuery(location.search.slice(1),F.defaults(D,'brent'));
+if(!location.search) S.level=+F.estimate(D[S.bench],D.longrun,S.lrYears).level.toFixed(2);
+$('fclink').href='forecast.html?'+F.toQuery(S);
+const now=new Date(),B=D.brent,W=D.wti,nb=B.t.length,nw=W.t.length,last=Math.max(B.t[nb-1],W.t[nw-1]);
+const fD=(t,o)=>new Date(t*1e3).toLocaleDateString('en-GB',Object.assign({timeZone:'UTC'},o||{day:'numeric',month:'long',year:'numeric'}));
+const f2=v=>'$'+v.toFixed(2),f0=v=>'$'+v.toFixed(0);
+const W_PX=Math.min(680,$('c1').clientWidth||680);
+$('sub').textContent=now.toLocaleDateString('en-GB',{month:'long',year:'numeric'})+' · prices to '+fD(last)+' · prepared '+now.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+$('footdate').textContent='Prepared '+now.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+
+// tiles
+const yrAgo=last-F.YEAR,idx=(s,t)=>{let i=s.t.length-1;while(i>0&&s.t[i]>t)i--;return i};
+const b12=[];for(let i=0;i<nb;i++)if(B.t[i]>yrAgo)b12.push(B.p[i]);
+const avg=b12.reduce((a,v)=>a+v,0)/b12.length,bm=idx(B,B.t[nb-1]-30*86400),chg=(B.p[nb-1]/B.p[bm]-1)*100;
+$('tiles').innerHTML=[[f2(B.p[nb-1]),'Brent, '+fD(B.t[nb-1],{day:'numeric',month:'short'})],[f2(W.p[nw-1]),'WTI, '+fD(W.t[nw-1],{day:'numeric',month:'short'})],
+ [f2(avg),'Brent 12-month average (range '+f0(Math.min(...b12))+'–'+f0(Math.max(...b12))+')'],[(chg>=0?'+':'')+chg.toFixed(1)+'%','Brent change over the last month']]
+ .map(x=>'<div class="tile"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('');
+
+// chart 1: last 12 months daily
+const axes=(lab)=>[{stroke:'#4C535C',grid:{show:false},ticks:{stroke:'#C9CFD6'},font:'10px Inter,Arial',space:60},{stroke:'#4C535C',grid:{stroke:'#EEF1F5'},ticks:{show:false},font:'10px Inter,Arial',size:44,label:lab,labelFont:'10px Inter,Arial',labelSize:14}];
+const ma=(a,n)=>{const o=new Array(a.length).fill(null);let s=0;for(let i=0;i<a.length;i++){s+=a[i];if(i>=n)s-=a[i-n];if(i>=n-1)o[i]=s/n}return o};
+const b200=ma(B.p,200),wmap={};W.t.forEach((t,i)=>wmap[t]=W.p[i]);
+const i0=B.t.findIndex(t=>t>yrAgo),tx=B.t.slice(i0);
+new uPlot({width:W_PX,height:230,legend:{show:false},cursor:{show:false},scales:{x:{time:true}},axes:axes('US$ per barrel'),
+ series:[{},{stroke:'#0E1B2C',width:1.5},{stroke:'#D7263A',width:1.25},{stroke:'#F07A10',width:1.5,dash:[5,4]}]},
+ [tx,B.p.slice(i0),tx.map(t=>wmap[t]??null),b200.slice(i0)],$('c1'));
+// table 1: monthly averages
+const mb=F.monthly(B.t,B.p),mw=F.monthly(W.t,W.p),mwm={};mw.forEach(m=>mwm[m.key]=m.v);
+const rows=mb.slice(-12);
+$('t1').innerHTML='<thead><tr><th>Month</th>'+rows.map(m=>'<th>'+fD(m.t,{month:'short'})+'</th>').join('')+'</tr></thead><tbody>'+
+ '<tr><td>Brent</td>'+rows.map(m=>'<td>'+m.v.toFixed(1)+'</td>').join('')+'</tr>'+
+ '<tr><td>WTI</td>'+rows.map(m=>'<td>'+(mwm[m.key]!=null?mwm[m.key].toFixed(1):'–')+'</td>').join('')+'</tr></tbody>';
+$('t1').insertAdjacentHTML('afterend','<p class="small">Monthly averages in US$ per barrel, '+fD(rows[0].t,{month:'long',year:'numeric'})+' to '+fD(rows[rows.length-1].t,{month:'long',year:'numeric'})+'. The latest month is part-month.</p>');
+
+// events
+const from=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth()-6,1)).toISOString().slice(0,10);
+const ev=E.events.filter(e=>e.date>=from).sort((a,b)=>a.date<b.date?1:-1);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+$('events').innerHTML=ev.length?ev.map(e=>'<div class="ev"><div class="d">'+new Date(e.date+'T00:00Z').toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'})+'</div><div><b>'+esc(e.title)+'.</b> '+esc(e.text)+' <span class="s">Source: <a href="'+esc(e.url)+'">'+esc(e.source)+'</a></span></div></div>').join(''):'<p>No events recorded for this period.</p>';
+$('evnote').textContent=E.note+' Event list last updated '+new Date(E.updated+'T00:00Z').toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'long',year:'numeric'})+'.';
+
+// forecast
+const R=F.run(D,S),name=S.bench==='wti'?'WTI':'Brent',bench=D[S.bench];
+const ann={};F.monthly(bench.t,bench.r).forEach(m=>{const y=+m.key.slice(0,4);(ann[y]=ann[y]||[]).push(m.v)});
+const y0=new Date(bench.t[bench.t.length-1]*1e3).getUTCFullYear();
+const hy=Object.keys(ann).map(Number).filter(y=>y>=y0-10&&y<=y0);
+const yt=y=>Date.UTC(y,6,1)/1000,FY=R.years;
+const xs=hy.map(yt).concat(FY.map(y=>yt(y.year))),nh=hy.length,pad=n=>new Array(n).fill(null);
+const hv=hy.map(y=>ann[y].reduce((a,v)=>a+v,0)/ann[y].length);
+const p50=pad(nh).concat(FY.map(y=>y.real.p50));p50[nh-1]=hv[nh-1];
+new uPlot({width:W_PX,height:210,legend:{show:false},cursor:{show:false},scales:{x:{time:true},y:{range:(u,a,b)=>[0,b*1.05]}},axes:axes('US$/bbl, '+D.cpiMonth+' money'),
+ bands:[{series:[2,3],fill:'rgba(31,91,181,0.18)'}],
+ series:[{},{stroke:'#0E1B2C',width:1.75,points:{show:false}},{stroke:'rgba(31,91,181,.5)',width:1,points:{show:false}},{stroke:'rgba(31,91,181,.5)',width:1,points:{show:false}},{stroke:'#1F5BB5',width:2,points:{show:false}},{stroke:'#D7263A',width:1.25,dash:[5,4],points:{show:false}}]},
+ [xs,hv.concat(pad(FY.length)),pad(nh).concat(FY.map(y=>y.real.p10)),pad(nh).concat(FY.map(y=>y.real.p90)),p50,pad(nh).concat(FY.map(y=>y.real.mean))],$('c2'));
+const th='<thead><tr><th>Year</th><th>P90 (low)</th><th>P50</th><th>P10 (high)</th><th>Mean</th><th>Nominal P50</th></tr></thead>';
+const tr=y=>'<tr><td>'+y.year+'</td><td>'+f0(y.real.p90)+'</td><td class="p50">'+f0(y.real.p50)+'</td><td>'+f0(y.real.p10)+'</td><td>'+f0(y.real.mean)+'</td><td>'+f0(y.nominal.p50)+'</td></tr>';
+const half=Math.ceil(FY.length/2);
+$('t2a').innerHTML=th+'<tbody>'+FY.slice(0,half).map(tr).join('')+'</tbody>';
+$('t2b').innerHTML=th+'<tbody>'+FY.slice(half).map(tr).join('')+'</tbody>';
+const base=S.baseline==='revert'?'reverts towards a long-run level of '+f2(S.level)+' (real), the median of the last '+S.lrYears+' years of monthly prices':S.baseline==='deck'?'follows a price deck of '+Object.entries(S.deck).map(([y,v])=>y+': $'+v).join(', ')+' (real)':'has no reversion: the median stays at today’s price';
+$('fcintro').textContent='Annual average '+name+' prices from '+FY[0].year+' to '+FY[FY.length-1].year+', in '+D.cpiMonth+' US dollars unless marked nominal. The P50 '+base+'. The range comes from '+S.paths.toLocaleString('en-GB')+' Monte Carlo trials.';
+$('assump').innerHTML='<b>Assumptions</b><ul>'+
+ '<li>Start: '+name+' at '+f2(bench.r[bench.r.length-1])+' (real) on '+fD(bench.t[bench.t.length-1])+'.</li>'+
+ (S.baseline==='flat'?'':'<li>Reversion half-life '+S.halfLife+' years: half of any gap to the baseline closes in that time. Fitted from monthly real prices since 1986.</li>')+
+ '<li>Volatility '+Math.round(S.volRecent*100)+'% a year now (last 63 trading days), fading to '+Math.round(S.volLong*100)+'% (long-run, monthly since 1986) with a '+S.volFade+'-year half-life.</li>'+
+ '<li>Nominal prices assume '+(S.inflation*100).toFixed(1)+'% inflation a year. P90 is the low case and P10 the high case (PRMS convention).</li>'+
+ '<li>Settings: '+S.paths.toLocaleString('en-GB')+' trials, seed '+S.seed+'. The same settings and data reproduce the same deck.</li></ul>';
+$('method').innerHTML='<p>The forecast is a range for valuation, not a prediction. Statistical models of past prices have little skill at forecasting oil, so the baseline is a judgement and the range shows how widely prices have moved around similar baselines. Each trial models the log of the real price as reverting towards the baseline, with random monthly shocks. Annual figures are calendar-year averages of each trial, ranked across trials. Prices in the charts are Dated Brent and WTI Cushing spot from the US Energy Information Administration, published weekly with a few days’ delay. Real values use US CPI-U. Event descriptions are summaries of the linked news reports.</p><p>Data: US Energy Information Administration (Brent and WTI spot), US Bureau of Labor Statistics (CPI-U), Energy Institute Statistical Review (long-run history). Produced from the Tetra portal oil price tool.</p>';
+})().catch(e=>{document.getElementById('sub').textContent='The report could not be built. Please refresh the page.';console.error(e)});
+</script>
+</body>
+</html>

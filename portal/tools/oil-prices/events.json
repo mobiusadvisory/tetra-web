@@ -1,97 +1,282 @@
 {
-  "note": "Key oil market events, kept up to date monthly. Prices quoted are ICE Brent futures as reported at the time, so they can differ from the Dated Brent spot prices in the charts. Newest first.",
+  "note": "Event prices are ICE Brent futures as reported at the time, so they can differ from the Dated Brent spot prices in the charts.",
   "updated": "2026-12-01",
+  "summary": [
+    "Prices swung widely. Brent fell back to pre-war levels in late June after the US-Iran ceasefire, climbed through the summer as the ceasefire broke down and attacks spread to Saudi infrastructure, and reached a six-month high in late October. It then fell about 25% from that peak in November as peace talks gained ground and Gulf exports recovered.",
+    "Supply risk remains concentrated in the Gulf. Flows through the Strait of Hormuz, attacks on Saudi pipelines, refineries and tankers, and Houthi activity in the Red Sea moved prices more than demand or OPEC+ policy did.",
+    "The physical market has turned from very tight to loose. In early October Dated Brent traded far above futures; by early November it had slipped to a discount, a sign that prompt barrels were easier to find.",
+    "OPEC+ policy is on hold. Targets were unchanged from October to December, and the 29 November ministerial meeting put off 2027 quotas until June 2027, leaving open how and when the remaining cuts are unwound.",
+    "Published forecasts expect lower prices in 2027 as Gulf supply returns, typically $79 to $88 for Brent on average. The 20-year forecast in this report reverts to about $86 in today's money, with a wide planning range."
+  ],
+  "forecasts": [
+    {
+      "source": "Goldman Sachs",
+      "y2026": null,
+      "y2027": 88,
+      "note": "Brent falling to $78 by December 2027",
+      "url": "https://www.nationthailand.com/news/world/40073582",
+      "when": "15 Nov 2026"
+    },
+    {
+      "source": "Oxford Institute for Energy Studies",
+      "y2026": 90,
+      "y2027": 79,
+      "note": "Reference case; low case $68 and high case $91 for 2027 in the June issue",
+      "url": "https://www.oxfordenergy.org/wpcms/wp-content/uploads/2026/07/OIES-Oil-Monthly-Issue-56.pdf",
+      "when": "Jul/Aug 2026"
+    },
+    {
+      "source": "Reuters poll of 31 analysts",
+      "y2026": 85.22,
+      "y2027": null,
+      "note": "Up from $84.50 in the June poll",
+      "url": "https://www.brecorder.com/news/amp/40432832",
+      "when": "End Jul 2026"
+    },
+    {
+      "source": "Fitch Ratings",
+      "y2026": 87,
+      "y2027": null,
+      "note": "Expected a return to oversupply from September 2026 once Hormuz reopened",
+      "url": "https://maritime-executive.com/article/markets-expect-oil-shortage-if-hormuz-stays-shut-oversupply-once-it-opens",
+      "when": "Mid-2026"
+    }
+  ],
   "events": [
     {
       "date": "2026-11-29",
-      "title": "OPEC+ defers its 2027 quotas",
-      "text": "The full OPEC+ ministerial meeting endorsed the independent capacity assessment as the reference for 2027 baselines, but did not set 2027 quotas. First-quarter 2027 targets roll over unchanged, and the decision moves to a ministerial meeting on 6 June 2027, or earlier if the market allows.",
-      "source": "Rigzone",
-      "url": "https://www.rigzone.com/news/opec_buys_time_but_market_wont_wait-30-nov-2026-185196-article/"
+      "title": "OPEC+ puts off its 2027 quotas",
+      "detail": "All 21 OPEC+ members met online to set production policy for 2027. They endorsed the independent assessment of each member's maximum sustainable capacity as the reference for future baselines, but did not agree new quotas; some members asked for further talks with the consultants, to finish by the end of March 2027. First-quarter 2027 targets were rolled over unchanged, and the main decision moved to a ministerial meeting on 6 June 2027, with the option to act earlier.",
+      "impact": "Little immediate effect on supply, as targets stay where they are, but the market loses guidance on how the group will manage the expected 2027 surplus.",
+      "matters": "The unwinding of the remaining group-wide cuts, around 2 million b/d, is now an open question for 2027. That adds to downside risk if Gulf output recovers fully.",
+      "sources": [
+        {
+          "name": "Rigzone",
+          "url": "https://www.rigzone.com/news/opec_buys_time_but_market_wont_wait-30-nov-2026-185196-article/"
+        },
+        {
+          "name": "IndexBox (OPEC statement)",
+          "url": "https://www.indexbox.io/blog/opec-countries-reaffirm-commitment-to-stable-oil-markets-after-ministerial-talks/"
+        }
+      ]
     },
     {
       "date": "2026-11-16",
       "title": "Brent falls as Gulf exports recover",
-      "text": "Brent fell about 3.5% to around $92 as exports through the Strait of Hormuz recovered and expectations of a supply surplus grew. Goldman Sachs forecast Brent averaging $88 in 2027.",
-      "source": "The Nation (Reuters)",
-      "url": "https://www.nationthailand.com/news/world/40073582"
+      "detail": "Brent fell about 3.5% in a day to around $92, and WTI to about $86, as exports through the Strait of Hormuz kept recovering and traders priced in more supply than demand. OPEC held an online meeting the same day on its review of members' production capacity ahead of the 29 November ministerial meeting.",
+      "impact": "Brent settled around $92.44, close to its lowest level since late August.",
+      "matters": "Goldman Sachs forecast Brent averaging $88 in 2027 and falling to $78 by December 2027 as excess supply builds. That is one of the clearest published views that the 2026 price spike will not last.",
+      "sources": [
+        {
+          "name": "The Nation (Reuters)",
+          "url": "https://www.nationthailand.com/news/world/40073582"
+        }
+      ]
     },
     {
       "date": "2026-11-12",
       "title": "Peace optimism fades briefly",
-      "text": "Brent rebounded to about $96 after President Trump said the US did not need a deal with Iran, reversing part of the earlier sell-off. A build in US crude stocks capped the gain.",
-      "source": "Engine",
-      "url": "https://engine.online/news/brent-gains-as-us-iran-deal-hopes-fade-840e"
+      "detail": "President Trump wrote that the US no longer needed a deal with Iran and that it controlled Iran's money and the Strait of Hormuz. The remark cut against the run of diplomatic headlines that had driven prices down.",
+      "impact": "Brent rose by more than $3 to about $96. A 4.7 million barrel build in US commercial crude stocks capped the gain.",
+      "matters": "The market remains highly sensitive to single statements on Iran, so short-term volatility is likely to stay high even as the trend points down.",
+      "sources": [
+        {
+          "name": "Engine",
+          "url": "https://engine.online/news/brent-gains-as-us-iran-deal-hopes-fade-840e"
+        }
+      ]
     },
     {
       "date": "2026-11-09",
       "title": "Sharpest weekly fall since 2020",
-      "text": "Hopes of a negotiated end to the US-Iran war, strong Hormuz flows and higher OPEC output in October drove Brent down 16% in a week, its steepest weekly drop since the start of the Covid pandemic, to its lowest since late August. Dated Brent moved to a discount to futures, a sign of a weaker physical market.",
-      "source": "The Nation (Reuters)",
-      "url": "https://www.nationthailand.com/news/world/40073309"
+      "detail": "Qatari mediation and signals from Tehran raised hopes of a negotiated end to the US-Iran war. Brent fell more than 7% on 2 November and about 8% on 4 November, and dropped further on 9 November after President Trump said new strikes on Iran were unlikely if talks progressed. Strong Hormuz flows and a sizeable rise in OPEC output in October added to the selling, and talks between Russia, Ukraine and the US were planned for 10 and 11 November.",
+      "impact": "Brent lost 16% in the week to 9 November, its steepest weekly fall since the start of the Covid pandemic, and then reached its lowest level since late August. Dated Brent slipped to a discount to futures.",
+      "matters": "Much of the war risk premium has gone. A physical discount suggests near-term supply is now comfortable, which weakens support for prices unless the conflict flares again.",
+      "sources": [
+        {
+          "name": "The Nation (Reuters), 3 Nov",
+          "url": "https://www.nationthailand.com/news/world/40073041"
+        },
+        {
+          "name": "The Nation (Reuters), 10 Nov",
+          "url": "https://www.nationthailand.com/news/world/40073309"
+        }
+      ]
     },
     {
       "date": "2026-11-01",
       "title": "OPEC+ holds December targets",
-      "text": "The seven core OPEC+ members kept December output at September's required levels, as they had for October and November, while Gulf output stayed well below quota because of the conflict.",
-      "source": "OPEC",
-      "url": "https://www.opec.org/pr-detail/2033620-1-november-2026.html"
+      "detail": "The seven core OPEC+ members (Saudi Arabia, Russia, Iraq, Kuwait, Kazakhstan, Algeria and Oman) kept December production at September's required levels, as they had for October and November. Gulf output remained well below quota because of the conflict, so the targets had little practical effect.",
+      "impact": "Expected by the market; the next test was set for the 29 November ministerial meeting.",
+      "matters": "With actual Gulf output below target, quota decisions matter less than the security situation for now.",
+      "sources": [
+        {
+          "name": "OPEC",
+          "url": "https://www.opec.org/pr-detail/2033620-1-november-2026.html"
+        }
+      ]
     },
     {
-      "date": "2026-10-30",
-      "title": "Brent ends October at a six-month high",
-      "text": "Renewed attacks on Saudi facilities, low Hormuz flows (about 11.6 million b/d against a 17 million b/d baseline in mid-October), Ukrainian strikes on Russian refineries and falling US stocks lifted Brent to a six-month high in late October.",
-      "source": "Trading Economics",
-      "url": "https://tradingeconomics.com/commodity/brent-crude-oil/news/592857"
+      "date": "2026-10-23",
+      "title": "Six-month high on renewed supply threats",
+      "detail": "Through October, flows through Hormuz stayed far below normal, at about 11.6 million b/d in the week to 13 October against a baseline of about 17 million b/d. Iran stepped up attacks on tankers, Ukrainian drones hit Russian refineries, US crude stocks fell sharply and attacks on Saudi facilities continued. Hopes of Russia-Ukraine talks, agreed on 21 October, eased prices only briefly.",
+      "impact": "Brent futures reached about $118 in late October. Dated Brent in this report's data peaked at about $128 on 23 October, and Brent ended the month at a six-month high.",
+      "matters": "This was the peak of the second price spike of 2026, and a reminder of how far prices can run while Gulf supply stays disrupted.",
+      "sources": [
+        {
+          "name": "Trading Economics",
+          "url": "https://tradingeconomics.com/commodity/brent-crude-oil/news/592857"
+        },
+        {
+          "name": "OilPrice.com",
+          "url": "https://oilprice.com/Latest-Energy-News/World-News/Brent-Briefly-Hits-94-After-Trump-Says-US-Has-No-Need-for-Iran-Deal.html"
+        }
+      ]
     },
     {
       "date": "2026-10-02",
       "title": "G7 releases emergency stocks",
-      "text": "G7 countries agreed to release up to 100 million barrels of diesel and crude stocks over four months, after diesel prices reached record highs. Brent held just above $100.",
-      "source": "Trading Economics",
-      "url": "https://tradingeconomics.com/commodity/brent-crude-oil/news/589273"
+      "detail": "With diesel prices at record highs, G7 countries agreed to release up to 100 million barrels of diesel and crude stocks over four months, after the US pressed European governments to release reserves. China resumed refined fuel exports in October after a pause over its Golden Week holiday. On 4 October OPEC+ kept November targets unchanged.",
+      "impact": "Brent futures held just above $100. Dated Brent traded above $120, well above futures, a sign of a very tight physical market.",
+      "matters": "Stock releases can cap prices for a time but do not replace lost Gulf supply. The gap between physical and futures prices showed how tight the market really was.",
+      "sources": [
+        {
+          "name": "Trading Economics",
+          "url": "https://tradingeconomics.com/commodity/brent-crude-oil/news/589273"
+        },
+        {
+          "name": "OilPrice.com",
+          "url": "https://oilprice.com/Energy/Crude-Oil/Dated-Brent-Above-120-Signals-a-Serious-Oil-Squeeze.amp.html"
+        }
+      ]
+    },
+    {
+      "date": "2026-09-22",
+      "title": "Saudi flows resume and Brent dips below $100",
+      "detail": "Saudi Arabia restarted its East-West pipeline and loaded more crude through Hormuz, and President Trump told the UN he expected a deal with Iran after the US midterm elections. Brent fell for six sessions in a row, its longest losing run in more than a year. The White House also urged the EU to release emergency diesel stocks.",
+      "impact": "Brent settled at about $99 on 22 September, down from about $108 in mid-September.",
+      "matters": "ECB policymakers said oil and gas prices were consistent with the bank's severe scenario, with inflation possibly peaking near 4%, raising the prospect of higher interest rates and weaker demand.",
+      "sources": [
+        {
+          "name": "The Nation (Reuters)",
+          "url": "https://www.nationthailand.com/news/world/40071359"
+        }
+      ]
     },
     {
       "date": "2026-09-14",
       "title": "Saudi East-West pipeline hit",
-      "text": "A drone attack temporarily shut Saudi Arabia's East-West pipeline, the main route around Hormuz, and a ship was attacked in the strait. Brent rose above $107, and diesel futures in Europe and the US set records the next day. Brent gained about 14% over September.",
-      "source": "Al Jazeera",
-      "url": "https://aljazeera.com/news/2026/9/14/us-says-its-clearing-hormuz-traffic-why-are-oil-futures-beyond-100"
+      "detail": "A drone attack launched from Iraq temporarily shut Saudi Arabia's East-West pipeline, the main route for Saudi crude that avoids Hormuz, and an Iranian ship was attacked in the strait. Saudi Aramco delayed some deliveries to Europe, and Libya also had a supply halt.",
+      "impact": "Brent rose more than 3% to about $108. Diesel futures in Europe and the US settled at records on 15 September, and Brent gained about 14% over September.",
+      "matters": "The attack showed that the main bypass for Hormuz is itself exposed, so the market cannot rely on rerouting to cover Gulf disruption.",
+      "sources": [
+        {
+          "name": "Al Jazeera",
+          "url": "https://aljazeera.com/news/2026/9/14/us-says-its-clearing-hormuz-traffic-why-are-oil-futures-beyond-100"
+        },
+        {
+          "name": "The Nation (Reuters)",
+          "url": "https://www.nationthailand.com/news/world/40071176"
+        }
+      ]
     },
     {
       "date": "2026-09-11",
       "title": "IEA expects demand to shrink in 2026",
-      "text": "The IEA cut its outlook to a 2.5 million b/d fall in world oil demand in 2026, the largest annual decline since the pandemic, as high prices and tight supply hit consumption.",
-      "source": "Trading Economics",
-      "url": "https://tradingeconomics.com/commodity/brent-crude-oil/news/583298"
+      "detail": "The International Energy Agency cut its outlook to a 2.5 million b/d fall in world oil demand in 2026, the largest annual decline since the pandemic, as high prices and tight supply hit consumption. In the same week Saudi Arabia shut its East-West pipeline as a precaution after several attacks, and Iran-backed Houthis were reported to have advanced to Perim Island near the Bab el-Mandeb strait.",
+      "impact": "Brent rose about 9% over the week to around $104, touching its highest level since mid-May.",
+      "matters": "Demand destruction is building up. It will add to the surplus expected once Gulf supply returns.",
+      "sources": [
+        {
+          "name": "Trading Economics",
+          "url": "https://tradingeconomics.com/commodity/brent-crude-oil/news/583298"
+        }
+      ]
     },
     {
       "date": "2026-08-17",
       "title": "Talks stall and Hormuz traffic slows",
-      "text": "Attacks on ADNOC tankers in Hormuz and on a Saudi Aramco refinery, plus stalled US-Iran talks, took Brent back above $90. Houthi strikes on Saudi tankers and the Jazan refinery added to Red Sea risk.",
-      "source": "The Nation (Reuters)",
-      "url": "https://www.nationthailand.com/news/general/40069927"
+      "detail": "Attacks on tankers operated by Abu Dhabi National Oil Company in the Strait of Hormuz, and on a Saudi Aramco refinery, coincided with stalled US-Iran diplomacy. Shipping through the strait fell sharply, and Aramco was negotiating September supplies with Asian buyers one by one as shipowners avoided both Hormuz and the Red Sea.",
+      "impact": "Brent gained more than 5% in the week to 14 August, despite an unusually large 17 million barrel build in US crude stocks, and moved back above $90 on 17 August.",
+      "matters": "Shipping availability, not just production, became a constraint: buyers could not count on contracted Gulf volumes arriving.",
+      "sources": [
+        {
+          "name": "The Nation (Reuters)",
+          "url": "https://www.nationthailand.com/news/general/40069927"
+        },
+        {
+          "name": "OilPrice.com",
+          "url": "https://oilprice.com/Energy/Crude-Oil/Hormuz-Attacks-Push-Oil-Toward-100-Despite-US-Crude-Build.html"
+        }
+      ]
+    },
+    {
+      "date": "2026-08-05",
+      "title": "Houthi attacks extend to the Red Sea route",
+      "detail": "The Houthis said they had fired a missile at a Saudi tanker off Yanbu, the Red Sea port that Saudi Arabia uses to export crude around Hormuz, and claimed attacks on the 400,000 b/d Jazan refinery, whose restart was pushed back to 30 August. Iran-Oman talks on restoring Hormuz flows continued in the background.",
+      "impact": "Brent rose about $1 to around $80 on 5 August and climbed to about $86 by 10 August.",
+      "matters": "The Red Sea outlet is Saudi Arabia's main alternative to Hormuz, so attacks there threaten the bypass route as well as the strait itself.",
+      "sources": [
+        {
+          "name": "Express Tribune (Reuters)",
+          "url": "https://tribune.com.pk/story/2622205/oil-prices-rebound-after-houthis-say-they-attacked-saudi-tanker"
+        },
+        {
+          "name": "Trading Economics",
+          "url": "https://tradingeconomics.com/commodity/brent-crude-oil/news/574194"
+        }
+      ]
     },
     {
       "date": "2026-07-10",
       "title": "Ceasefire breaks down",
-      "text": "Renewed US-Iran strikes in early July brought Hormuz traffic close to a standstill and restored the risk premium. Brent rose about 20% over July, the month after the June ceasefire.",
-      "source": "OilPrice.com",
-      "url": "https://oilprice.com/Energy/Energy-General/Oils-Calm-Is-Over-as-Middle-East-Risks-Return.html"
+      "detail": "Renewed US-Iran strikes in early July, including drone strikes on ships moving through the Strait of Hormuz, brought traffic close to a standstill only weeks after the June ceasefire. The IEA warned that the renewed hostilities put June's supply recovery in doubt.",
+      "impact": "Brent gained about $4 in the week to above $76, rose about 20% over July and reached about $90 by the end of the month.",
+      "matters": "The quick return of the risk premium showed that the June sell-off had priced in peace too early.",
+      "sources": [
+        {
+          "name": "OilPrice.com",
+          "url": "https://oilprice.com/Energy/Energy-General/Oils-Calm-Is-Over-as-Middle-East-Risks-Return.html"
+        },
+        {
+          "name": "Oil & Gas Journal (IEA)",
+          "url": "https://www.ogj.com/general-interest/economics-markets/news/55390096/iea-oil-market-recovery-clouded-as-hormuz-ceasefire-collapses"
+        }
+      ]
     },
     {
       "date": "2026-07-05",
       "title": "OPEC+ raises August targets",
-      "text": "The seven core OPEC+ members agreed a further 188,000 b/d increase in targets for August, though much of the group's added quota stayed on paper because of Gulf disruption.",
-      "source": "Al-Monitor",
-      "url": "https://www.al-monitor.com/index%2Ephp/originals/2026/07/oil-prices-ease-opec-increases-production-hormuz-traffic-rebounds"
+      "detail": "The seven core OPEC+ members agreed a further 188,000 b/d increase in production targets for August, leaving a similar amount of their voluntary cuts still to unwind. Saudi Aramco also cut its August official selling prices for Asian buyers by about $11 a barrel, almost twice the expected cut.",
+      "impact": "Bearish at the time. Much of the extra quota stayed on paper because Gulf output was still disrupted.",
+      "matters": "The large price cut to Asia signalled that Saudi Arabia was competing hard to win back market share as flows returned.",
+      "sources": [
+        {
+          "name": "Al-Monitor",
+          "url": "https://www.al-monitor.com/index%2Ephp/originals/2026/07/oil-prices-ease-opec-increases-production-hormuz-traffic-rebounds"
+        },
+        {
+          "name": "OilPrice.com",
+          "url": "https://oilprice.com/Energy/Energy-General/Geopolitical-Risk-Returns-as-Drone-Strikes-Hit-Hormuz-Shipping.html"
+        }
+      ]
     },
     {
       "date": "2026-06-17",
       "title": "US-Iran ceasefire and Hormuz reopening",
-      "text": "The US and Iran signed a memorandum to end hostilities and reopen the Strait of Hormuz, with 60 days to negotiate a longer-term deal. World supply rebounded by 4.1 million b/d in June, and Brent fell back to pre-war levels, around $73, by late June.",
-      "source": "IEA Oil Market Report, July 2026",
-      "url": "https://www.iea.org/reports/oil-market-report-July-2026"
+      "detail": "The US and Iran signed a memorandum of understanding to end hostilities, gradually restore flows through the Strait of Hormuz and lift the US blockade of Iranian ports, with 60 days to negotiate a longer-term agreement. World oil supply rebounded by 4.1 million b/d in June to 98.8 million b/d, led by Saudi Arabia and Kuwait, though it was still about 9.4 million b/d below pre-war levels.",
+      "impact": "Brent fell about 10% in the week to 26 June, to around $73, its lowest since 27 February before the war began. Near-dated Brent traded below later months, a sign of ample prompt supply.",
+      "matters": "It showed how quickly the war premium can unwind. It also set the template for later forecasts that expect oversupply once Gulf flows normalise.",
+      "sources": [
+        {
+          "name": "IEA Oil Market Report, July 2026",
+          "url": "https://www.iea.org/reports/oil-market-report-July-2026"
+        },
+        {
+          "name": "Al Jazeera",
+          "url": "https://www.aljazeera.com/news/2026/6/26/oil-prices-back-to-pre-war-levels-on-rising-middle-east-supply"
+        }
+      ]
     }
   ]
 }
